@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirumala Rao — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg-panel:#11161d;
+    --bg-card:#141a22;
+    --line:#222b35;
+    --text:#e6edf3;
+    --text-dim:#8b9aab;
+    --accent:#7ee787;
+    --accent2:#58a6ff;
+    --mono:'JetBrains Mono', monospace;
+    --disp:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent2); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* subtle grid background */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{max-width:1000px; margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,20,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; padding:16px 24px;}
+  .logo{font-family:var(--mono); font-weight:600; color:var(--accent); font-size:1.1rem;}
+  .logo span{color:var(--text-dim);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:0.85rem;}
+  .navlinks a{color:var(--text-dim);}
+  .navlinks a:hover{color:var(--accent); text-decoration:none;}
+  @media(max-width:700px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{padding:100px 0 70px;}
+  .terminal{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:#0d1218;
+    border-bottom:1px solid var(--line);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+  .term-title{margin-left:auto; font-family:var(--mono); font-size:0.75rem; color:var(--text-dim);}
+  .term-body{padding:28px 28px 32px; font-family:var(--mono); font-size:0.95rem;}
+  .term-body .line{margin-bottom:6px;}
+  .prompt-sym{color:var(--accent);}
+  .cmd{color:var(--accent2);}
+  .out-name{
+    font-family:var(--disp);
+    font-size:clamp(2.2rem,6vw,3.4rem);
+    font-weight:700;
+    margin:14px 0 6px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height:1.1;
+  }
+  .out-role{color:var(--text-dim); font-size:1.05rem; margin-bottom:18px;}
+  .cursor{display:inline-block; width:9px; height:1.1em; background:var(--accent); animation:blink 1s step-end infinite; vertical-align:text-bottom;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .tag{
+    font-family:var(--mono); font-size:0.78rem;
+    border:1px solid var(--line); border-radius:6px;
+    padding:5px 11px; color:var(--text-dim);
+  }
+  .hero-ctas{margin-top:28px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.85rem;
+    padding:11px 22px; border-radius:6px;
+    border:1px solid var(--accent);
+    color:var(--accent); transition:all .2s;
+  }
+  .btn:hover{background:var(--accent); color:#06120a; text-decoration:none;}
+  .btn.alt{border-color:var(--line); color:var(--text-dim);}
+  .btn.alt:hover{border-color:var(--accent2); color:var(--accent2); background:transparent;}
+
+  /* SECTION */
+  section{padding:60px 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:32px;}
+  .sec-tag{font-family:var(--mono); font-size:0.8rem; color:var(--accent); white-space:nowrap;}
+  .sec-title{font-family:var(--disp); font-size:1.9rem; font-weight:700;}
+  .sec-rule{flex:1; height:1px; background:var(--line);}
+
+  /* WHY HIRE / SUMMARY */
+  .summary-text{color:var(--text-dim); font-size:1.05rem; max-width:680px;}
+  .summary-text strong{color:var(--text); font-weight:600;}
+
+  .strengths-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:28px;}
+  .strength-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:20px; transition:border-color .2s, transform .2s;
+  }
+  .strength-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .strength-card .icon{font-size:1.6rem; margin-bottom:10px; display:block;}
+  .strength-card h4{font-family:var(--disp); font-size:1.02rem; margin-bottom:6px;}
+  .strength-card p{font-size:0.88rem; color:var(--text-dim);}
+
+  /* SKILLS DASHBOARD */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:28px;}
+  .skill-group h4{font-family:var(--mono); font-size:0.8rem; color:var(--accent2); text-transform:uppercase; letter-spacing:1px; margin-bottom:14px;}
+  .skill-row{margin-bottom:12px;}
+  .skill-row .label{display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:5px;}
+  .skill-row .label span:last-child{color:var(--text-dim); font-family:var(--mono); font-size:0.75rem;}
+  .bar{height:6px; background:var(--line); border-radius:3px; overflow:hidden;}
+  .bar i{display:block; height:100%; background:linear-gradient(90deg, var(--accent2), var(--accent)); border-radius:3px;}
+
+  .toolchips{display:flex; flex-wrap:wrap; gap:10px; margin-top:30px;}
+  .chip{
+    font-family:var(--mono); font-size:0.8rem;
+    background:var(--bg-card); border:1px solid var(--line);
+    padding:7px 14px; border-radius:20px; color:var(--text);
+  }
+
+  /* PROJECTS */
+  .project-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:26px 28px; margin-bottom:22px;
+    position:relative; overflow:hidden;
+  }
+  .project-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+    background:linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; margin-bottom:6px;}
+  .project-title{font-family:var(--disp); font-size:1.2rem; font-weight:600;}
+  .project-stack{font-family:var(--mono); font-size:0.75rem; color:var(--accent2);}
+  .project-card ul{margin-top:12px; padding-left:20px; color:var(--text-dim); font-size:0.92rem;}
+  .project-card li{margin-bottom:6px;}
+
+  /* TIMELINE (education/certs/leadership) */
+  .timeline{position:relative; padding-left:28px; border-left:1px solid var(--line);}
+  .tl-item{position:relative; margin-bottom:26px;}
+  .tl-item::before{
+    content:''; position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .tl-date{font-family:var(--mono); font-size:0.78rem; color:var(--accent); margin-bottom:4px;}
+  .tl-title{font-family:var(--disp); font-weight:600; font-size:1.05rem;}
+  .tl-sub{color:var(--text-dim); font-size:0.9rem;}
+
+  /* CAREER GOALS */
+  .goals-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;}
+  .goal-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px; padding:22px;
+  }
+  .goal-card .num{font-family:var(--mono); color:var(--accent); font-size:0.8rem;}
+  .goal-card h4{font-family:var(--disp); margin:8px 0 6px;}
+  .goal-card p{color:var(--text-dim); font-size:0.9rem;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px;}
+  .contact-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:18px; display:flex; align-items:center; gap:14px;
+    transition:border-color .2s;
+  }
+  .contact-card:hover{border-color:var(--accent2);}
+  .contact-card .icon{font-size:1.4rem;}
+  .contact-card .label{font-family:var(--mono); font-size:0.7rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+  .contact-card .val{font-size:0.92rem; word-break:break-all;}
+
+  footer{
+    text-align:center; padding:40px 0; color:var(--text-dim);
+    font-family:var(--mono); font-size:0.8rem; border-top:1px solid var(--line); margin-top:30px;
+  }
+  footer .accent{color:var(--accent);}
+
+  /* fade in on scroll */
+  .fade-in{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .fade-in.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">MY PORTFOLIO</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">timeline</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">     
+      <div class="term-body">
+        <div class="out-name">Tirumala Rao</div>
+        <div class="out-role">Full-Stack Web Developer · Python / Django / React</div>
+        <p style="margin-top:8px; color:var(--text-dim); font-size:0.92rem; max-width:640px;">
+          Motivated web developer with hands-on experience building responsive, user-focused
+          applications — comfortable across the stack from Django backends to React interfaces,
+          with a strong eye for clean, scalable solutions.
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-tags">
+      <span class="tag">📍 Open to Web Developer / Full-Stack roles</span>
+      <span class="tag">🎓 B.Tech, Civil Engineering — May 2024</span>
+      <span class="tag">⚡ 2 Live Project Builds</span>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="mailto:tirubandhaviramam@gmail.com" class="btn">✉ Email Me</a>
+      <a href="tel:+919346643320" class="btn alt">📞 +91-93466 43320</a>
+      <a href="https://wa.me/919346643320" target="_blank" class="btn alt">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- WHY HIRE ME -->
+  <section id="about" class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">About Me</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="summary-text">
+      I'm a <strong>full-stack web developer</strong> who has already shipped two complete applications —
+      a <strong>React-based food ordering platform</strong> and a <strong>Django e-commerce system</strong> —
+      covering everything from component architecture to secure authentication and order workflows.
+      I combine technical execution with leadership experience (two years as school cricket captain,
+      multiple event organizations) and a genuine drive to keep learning — backed by a
+      <strong>Python Full Stack certification</strong> and a hands-on <strong>EDA internship</strong>.
+      I bring reliability, problem-solving, and a builder's mindset to every team I join.
+    </p>
+
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <span class="icon">⚙️</span>
+        <h4>Full-Stack Capable</h4>
+        <p>Comfortable owning both the React frontend and Django backend of a project end-to-end.</p>
+      </div>
+      <div class="strength-card">
+        <span class="icon">🧩</span>
+        <h4>Modular Thinking</h4>
+        <p>Builds reusable components and clean model architectures for maintainable codebases.</p>
+      </div>
+      <div class="strength-card">
+        <span class="icon">🔐</span>
+        <h4>Security-Aware</h4>
+        <p>Implemented secure signup, login, and logout flows in production-style apps.</p>
+      </div>
+      <div class="strength-card">
+        <span class="icon">🧠</span>
+        <h4>Fast Learner</h4>
+        <p>Self-driven through certifications and internships to continually upgrade skills.</p>
+      </div>
+      <div class="strength-card">
+        <span class="icon">🤝</span>
+        <h4>Proven Leadership</h4>
+        <p>Captained the school cricket team for two years and led campus event planning.</p>
+      </div>
+      <div class="strength-card">
+        <span class="icon">🎯</span>
+        <h4>UX-Focused</h4>
+        <p>Designs with the end-user experience as the priority, not just functionality.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS DASHBOARD -->
+  <section id="skills" class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">Skills </span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages & Databases</h4>
+        <div class="skill-row">
+          <div class="label"><span>Python</span><span>Proficient</span></div>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>HTML / CSS</span><span>Proficient</span></div>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>SQL</span><span>Working Knowledge</span></div>
+          <div class="bar"><i style="width:70%"></i></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Frameworks & Libraries</h4>
+        <div class="skill-row">
+          <div class="label"><span>React</span><span>Proficient</span></div>
+          <div class="bar"><i style="width:82%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>Django</span><span>Proficient</span></div>
+          <div class="bar"><i style="width:80%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>Bootstrap</span><span>Strong</span></div>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Core Capabilities</h4>
+        <div class="skill-row">
+          <div class="label"><span>Frontend Development</span><span>Strong</span></div>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>Backend Development</span><span>Strong</span></div>
+          <div class="bar"><i style="width:80%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>Responsive Design</span><span>Strong</span></div>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+        <div class="skill-row">
+          <div class="label"><span>Problem Solving</span><span>Strong</span></div>
+          <div class="bar"><i style="width:85%"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolchips">
+      <span class="chip">Git</span>
+      <span class="chip">GitHub</span>
+      <span class="chip">VS Code</span>
+      <span class="chip">Django ORM</span>
+      <span class="chip">REST Principles</span>
+      <span class="chip">Component-Based UI</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">Projects & Achievements</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-title">🍔 Food Ordering Web Application</div>
+        <div class="project-stack">React · HTML · CSS · JavaScript · Bootstrap</div>
+      </div>
+      <ul>
+        <li>Built a responsive food ordering platform for browsing items and managing cart operations seamlessly</li>
+        <li>Designed modular components — Navbar, Menu, Food Cards, and Cart — for clean, maintainable code</li>
+        <li>Implemented dynamic add-to-cart functionality with real-time cart updates for a smooth UX</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-title">🛒 E-Commerce Web Application</div>
+        <div class="project-stack">Python · Django · HTML · CSS · Bootstrap</div>
+      </div>
+      <ul>
+        <li>Engineered a full-stack e-commerce system covering product listing, cart management, and order processing</li>
+        <li>Designed backend architecture using Django models for users, products, cart, and orders</li>
+        <li>Implemented secure authentication including signup, login, and logout functionality</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / TIMELINE -->
+  <section id="experience" class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">Education, Certifications & Leadership</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">May 2024</div>
+        <div class="tl-title">B.Tech in Civil Engineering</div>
+        <div class="tl-sub">Chalapathi Institute of Technology, Mothadaka</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Certification</div>
+        <div class="tl-title">Python Full Stack Development</div>
+        <div class="tl-sub">Naresh IT</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Internship</div>
+        <div class="tl-title">Python EDA Internship</div>
+        <div class="tl-sub">Nacre Software Services Pvt. Ltd., Hyderabad</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2 Years</div>
+        <div class="tl-title">Captain, School Cricket Team</div>
+        <div class="tl-sub">Led the team for two consecutive years, building leadership and coordination skills</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Ongoing</div>
+        <div class="tl-title">Debates, Quizzes & Cultural Events</div>
+        <div class="tl-sub">Active participant and organizer of academic and cultural events at school & college level</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER GOALS -->
+  <section class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">Career Goals</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="num">SHORT-TERM</div>
+        <h4>Land a Full-Stack Developer Role</h4>
+        <p>Join a team where I can apply React and Django skills to real-world products and learn from experienced engineers.</p>
+      </div>
+      <div class="goal-card">
+        <div class="num">MID-TERM</div>
+        <h4>Deepen Backend & System Design Skills</h4>
+        <p>Strengthen database design, APIs, and scalable architecture while contributing to production codebases.</p>
+      </div>
+      <div class="goal-card">
+        <div class="num">LONG-TERM</div>
+        <h4>Build Products That Improve UX</h4>
+        <p>Grow into a role where I design and ship complete, user-first digital products from idea to deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <div class="sec-head">
+      <span class="sec-title">Contact</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-card" href="mailto:tirubandhaviramam@gmail.com">
+        <span class="icon">✉️</span>
+        <div><div class="label">Email</div><div class="val">tirubandhaviramam@gmail.com</div></div>
+      </a>
+      <a class="contact-card" href="tel:+919346643320">
+        <span class="icon">📞</span>
+        <div><div class="label">Phone</div><div class="val">+91 93466 43320</div></div>
+      </a>
+      <a class="contact-card" href="https://wa.me/919346643320" target="_blank">
+        <span class="icon">💬</span>
+        <div><div class="label">WhatsApp</div><div class="val">Chat now</div></div>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/b-tirumalarao/" target="_blank">
+        <span class="icon">🔗</span>
+        <div><div class="label">LinkedIn</div><div class="val">Tirumalarao</div></div>
+      </a>
+
+      <a class="contact-card" href="https://github.com/BTirumalarao" target="_blank">
+        <span class="icon">🔗</span>
+        <div><div class="label">GitHub Profile</div><div class="val">B.Tirumalarao</div></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- <footer>
+  <span class="accent">$</span> echo "Thanks for reading — let's build something." <span class="cursor"></span>
+</footer> -->
+
+<script>
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
